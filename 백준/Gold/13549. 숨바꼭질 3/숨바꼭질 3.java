@@ -2,10 +2,7 @@
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.ArrayDeque;
-import java.util.Deque;
-import java.util.Queue;
-import java.util.StringTokenizer;
+import java.util.*;
 
 public class Main {
 
@@ -28,7 +25,7 @@ public class Main {
     }
     static void bfs(int start){
 
-        Deque<int[]> q = new ArrayDeque<>();
+        PriorityQueue<int[]> q = new PriorityQueue<>((a,b)->a[1]-b[1]);
         q.add(new int[]{start,0});
 
         while (!q.isEmpty()){
@@ -46,7 +43,7 @@ public class Main {
             }
             visited[pos]=true;
             if (pos * 2 <= 100000 &&!visited[pos*2])
-                q.addFirst(new int[]{pos*2,cost});
+                q.add(new int[]{pos*2,cost});
 
             if (pos - 1 >= 0 &&!visited[pos-1])
                 q.add(new int[]{pos-1,cost+1});
