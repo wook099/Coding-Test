@@ -37,53 +37,41 @@ class Solution
 	public static void main(String args[]) throws Exception
 	{
 	BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        int T=Integer.parseInt(br.readLine());
 
-        for(int t=1;t<=T;t++) {
+        int T = Integer.parseInt(br.readLine());
 
+
+        for (int t=1;t<=T;t++){
+            int[] dr = {0, 1, 0, -1};
+            int[] dc = {1, 0, -1, 0};
+            int r = 0, c = 0; // 시작 위치
+            int dir = 0;      // 시작 방향 (우측)
             int N = Integer.parseInt(br.readLine());
 
-            int[][] arr = new int[N][N];
-
-            int[] dx = {0, 1, 0, -1};// 오른쪽 아래 왼쪽 위
-            int[] dy = {1, 0, -1, 0};
-            int x=0;
-            int y=0;
-            int dir=0;
-            int num=1;
-
-
-            for (int i=0;i<N*N;i++){
-
-
-                arr[x][y]=num;
-                num+=1;
-
-                int nx= x+dx[dir];
-                int ny= y+dy[dir];
-
-
-
-                if(nx<0 || nx>=N || ny<0 || ny>=N||arr[nx][ny]!=0){
-                    dir=(dir+1)%4;
-                    nx=x+dx[dir];
-                    ny=y+dy[dir];
+            int [][]arr =new int[N+1][N+1];
+            for (int num = 1; num <= N * N; num++) {
+                arr[r][c] = num;
+                int nr = r + dr[dir];
+                int nc = c + dc[dir];
+                if (nr < 0 || nr >= N || nc < 0 || nc >= N || arr[nr][nc] != 0) {
+                    dir = (dir + 1) % 4;
+                    nr = r + dr[dir];
+                    nc = c + dc[dir];
                 }
-                x=nx;
-                y=ny;
 
+                r = nr;
+                c = nc;
             }
             System.out.println("#" + t);
+
             for (int i = 0; i < N; i++) {
-                for (int j = 0; j < N; j++)
-                    System.out.print(arr[i][j] + " ");
+                StringBuilder sb = new StringBuilder();
 
-                System.out.println(" ");
+                for (int j = 0; j < N; j++) {
+                    sb.append(arr[i][j]).append(" ");
+                }
+                System.out.println(sb.toString().trim());
             }
-
-
-
-
         }
 	}
 }
