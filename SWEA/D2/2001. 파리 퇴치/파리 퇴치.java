@@ -39,7 +39,8 @@ class Solution
 {
 	public static void main(String args[]) throws Exception
 	{
-	  BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+	  
+       BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         int T = Integer.parseInt(br.readLine());
 
         for (int t = 1; t <= T; t++) {
@@ -56,24 +57,20 @@ class Solution
                 }
             }
             int max=0;
-            for(int q=0;q<N;q++) {
-                for (int w=0;w<N;w++) {
-                    int sum=0;
 
+            for (int i=0;i<N-M+1;i++){
+                for (int j=0;j<N-M+1;j++){
 
-                    for (int i = q; i < M + q; i++) {
-                        for (int j = w; j < M+w; j++) {
-
-                            if(i>=N||i<0||j>=N||j<0)
-                                continue;
-
-                            sum += arr[i][j];
-                            max = Math.max(sum, max);
+            int sum=0;
+                    for (int x=i;x<i+M;x++){
+                        for (int y=j;y<j+M;y++){
+                            sum+=arr[x][y];
                         }
                     }
+                    max=Math.max(sum,max);
                 }
             }
-            System.out.println("#"+t+" "+max);
+            System.out.println("#" + (t) + " " + max);
 
         }
 	}
